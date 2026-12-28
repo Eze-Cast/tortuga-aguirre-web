@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | La Tortuga Aguirre</title>
+<meta name="description" content="Horario, dirección y contacto de La Tortuga Aguirre.">
+<meta name="theme-color" content="#1E1008">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contacto | La Tortuga Aguirre">
+<meta property="og:description" content="Horario, dirección y contacto de La Tortuga Aguirre.">
+<meta property="og:locale" content="es_MX">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Old+Standard+TT:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<script>(function(h){h.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('js-anim');try{var n=performance.getEntriesByType('navigation')[0];if(n&&n.type==='reload'){sessionStorage.removeItem('tortuga-entrada');location.replace('index.html')}}catch(e){}setTimeout(function(){h.classList.add('listo');if(!window.gsap)h.classList.remove('js-anim','con-entrada')},2500)})(document.documentElement)</script>
+</head>
+<body class="pagina-contacto">
+<div class="persiana" aria-hidden="true"><div class="persiana__placa"><img src="assets/logo.svg" alt=""></div></div>
+<a class="sr-only saltar" href="#contenido">Saltar al contenido</a>
+
+<div class="lampara" aria-hidden="true"></div>
+<header class="cornisa">
+  <span class="cinta-avance" aria-hidden="true"></span>
+  <div class="contenedor cornisa__in">
+    <a class="cornisa__logo" href="index.html" aria-label="La Tortuga Aguirre, inicio"><img src="assets/logo.svg" alt=""></a>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="probador.html">Probador</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="cornisa__acciones">
+      <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="cabecera contenedor">
+    <nav class="migas" aria-label="Ruta"><a href="index.html">Inicio</a> / <span aria-current="page">Contacto</span></nav>
+    <h1 class="oro">Contacto</h1>
+    <span class="filete" aria-hidden="true"></span>
+    <p>Pregúntenos por tallas, colores o existencias. Con gusto le atendemos.</p>
+  </section>
+
+  <div class="contenedor contacto">
+    <div class="datos">
+      <div class="nota-papel" data-aparece>
+        <h3>Escríbanos o llámenos</h3>
+        <ul>
+          <li><span>WhatsApp</span><a data-whatsapp="Hola, vengo de su página web." data-pendiente="Pendiente">Enviar mensaje</a></li>
+          <li><span>Teléfono</span><a data-dato="telefono"></a></li>
+          <li><span>Correo</span><a data-dato="correo"></a></li>
+        </ul>
+      </div>
+      <div class="nota-papel" data-aparece>
+        <h3>Horario</h3>
+        <ul data-horario></ul>
+      </div>
+      <div class="nota-papel" data-aparece>
+        <h3>Dirección</h3>
+        <p data-dato="direccion" data-pendiente="Dirección pendiente de confirmar"></p>
+        <div class="acciones" style="margin-top:16px"><a class="boton boton--tinta" data-dato="comoLlegar">Cómo llegar</a></div>
+      </div>
+    </div>
+
+    <div class="datos">
+      <form class="nota-papel formulario" id="formulario" data-aparece novalidate>
+        <h3>Déjenos un mensaje</h3>
+        <div class="campo"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" autocomplete="name" required></div>
+        <div class="campo"><label for="c-tel">Teléfono</label><input id="c-tel" name="telefono" type="tel" autocomplete="tel"></div>
+        <div class="campo"><label for="c-msj">Mensaje</label><textarea id="c-msj" name="mensaje" required placeholder="¿Qué prenda busca? ¿En qué talla?"></textarea></div>
+        <button class="boton boton--tinta" type="submit">Enviar mensaje</button>
+        <p class="aviso" id="form-aviso" hidden></p>
+      </form>
+      <div class="mapa" data-aparece><div id="mapa"></div></div>
+    </div>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__in">
+      <div>
+        <a class="cornisa__logo" href="index.html" aria-label="La Tortuga Aguirre, inicio"><img src="assets/logo.svg" alt=""></a>
+        <p class="pie__lema">Ropa para caballero y niño desde <span data-dato="fundacion">1956</span>.</p>
+      </div>
+      <div>
+        <h3>La tienda</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="probador.html">Probador</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visítanos</h3>
+        <p data-dato="direccion" data-pendiente="Dirección pendiente"></p>
+        <p><a data-dato="comoLlegar">Cómo llegar</a></p>
+        <p><a href="contacto.html">Ver horario</a></p>
+      </div>
+      <div>
+        <h3>Escríbenos</h3>
+        <ul>
+          <li><a data-whatsapp="Hola, vengo de su página web." data-pendiente="WhatsApp pendiente">WhatsApp</a></li>
+          <li><a data-dato="telefono" data-pendiente="Teléfono pendiente"></a></li>
+          <li><a data-dato="correo" data-pendiente="Correo pendiente"></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__legal">
+      <span>© <span data-anio>2026</span> La Tortuga Aguirre. Todos los derechos reservados.</span>
+      <span>Diseño web: <a href="https://ezekielcastillo.com.mx" target="_blank" rel="noopener">Ezekiel Castillo</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="boton-whatsapp" data-whatsapp="Hola, vengo de su página web." aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/productos.js"></script>
+<script defer src="js/contacto.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>

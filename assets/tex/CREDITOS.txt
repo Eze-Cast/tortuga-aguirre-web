@@ -1,0 +1,8 @@
+Texturas fotográficas (todas con licencia CC0, dominio público). Procesadas para el sitio.
+
+nogal.jpg    Poly Haven: smoked_walnut_veneer        https://polyhaven.com/a/smoked_walnut_veneer
+paneles.jpg  Poly Haven: dark_paneled_wood           https://polyhaven.com/a/dark_paneled_wood
+verde.jpg    Poly Haven: green_rough_planks          https://polyhaven.com/a/green_rough_planks
+papel.jpg    ambientCG: Paper003 + Poly Haven: decrepit_wallpaper (manchas)
+cartel.jpg   ambientCG: Paper003 (con orillas quemadas)
+carton.jpg   ambientCG: Paper006                     https://ambientcg.com/view?id=Paper006
