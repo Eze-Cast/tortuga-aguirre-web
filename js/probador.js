@@ -17,6 +17,13 @@ window.iniciarPagina = function () {
     est.puesto[p.zona] = { p: p, color: c }; if (p.zona === 'torso' || p.zona === 'piernas') est.fajada = null; if (!quieto) actualizar(); return true;
   }
   function fajable() { return est.puesto.torso && est.puesto.piernas; }
+  // los pantalones se separan por su hechura, no solo como "pantalón"
+  function clase(p) {
+    if (p.tipo !== 'pantalon') return p.tipo; var n = p.nombre.toLowerCase();
+    if (/mezclilla|vaquero/.test(n)) return /bota/.test(n) ? 'Vaquero corte bota' : 'De mezclilla';
+    if (/vestir/.test(n)) return /\(con pinzas/.test(n) ? 'De vestir con pinzas' : /americano/.test(n) ? 'De vestir, corte americano' : /comfort/.test(n) ? 'De vestir, corte comfort' : /slim/.test(n) ? 'De vestir, corte slim' : 'De vestir';
+    return /cargo/.test(n) ? 'Cargo' : /jogger|pants|felpa|bandas/.test(n) ? 'Pants y joggers' : 'Casuales';
+  }
   function fajada() { return fajable() && (est.fajada === null ? (est.puesto.torso.p.formal || 2) >= 4 : est.fajada); }
   function actualizar() {
     pintarPuesto(); pintarCloset(); guardar(); if (!maniqui) return;
@@ -40,9 +47,9 @@ window.iniciarPagina = function () {
   function pintarCloset() {
     var zs = ZONAS.filter(function (z) { return delGrupo(z[0]).length; }); if (!zs.some(function (z) { return z[0] === est.zona; })) est.zona = (zs[0] || ['torso'])[0];
     $('#zonas').innerHTML = zs.map(function (z) { return '<label class="chip"><input type="radio" name="zona" value="' + z[0] + '"' + (z[0] === est.zona ? ' checked' : '') + '><span>' + z[1] + '</span></label>'; }).join('');
-    var todas = delGrupo(est.zona), tipos = todas.map(function (p) { return p.tipo; }).filter(function (t, i, a) { return a.indexOf(t) === i; }); if (tipos.indexOf(est.tipo) < 0) est.tipo = '';
-    $('#tipos').innerHTML = tipos.length > 1 ? '<label class="sr-only" for="f-tipo">Tipo de prenda</label><select class="selector" id="f-tipo"><option value="">Todo tipo</option>' + tipos.map(function (t) { return '<option' + (t === est.tipo ? ' selected' : '') + ' value="' + T.esc(t) + '">' + T.esc(T.tipo(t)) + '</option>'; }).join('') + '</select>' : '';
-    var L = []; todas.forEach(function (p) { if (est.tipo && p.tipo !== est.tipo) return; var c = p.colores.filter(function (c) { return c.medidas && (!est.familia || Sastre.familia(Sastre.tonoBase(c)) === est.familia); })[0]; if (c) L.push([p, c]); });
+    var todas = delGrupo(est.zona), tipos = todas.map(clase).filter(function (t, i, a) { return a.indexOf(t) === i; }); if (tipos.indexOf(est.tipo) < 0) est.tipo = '';
+    $('#tipos').innerHTML = tipos.length > 1 ? '<label class="sr-only" for="f-tipo">Tipo de prenda</label><select class="selector" id="f-tipo"><option value="">Todo tipo</option>' + tipos.map(function (t) { return '<option' + (t === est.tipo ? ' selected' : '') + ' value="' + T.esc(t) + '">' + T.esc(/^[A-ZÁÉÍÓÚ]/.test(t) ? t : T.tipo(t)) + '</option>'; }).join('') + '</select>' : '';
+    var L = []; todas.forEach(function (p) { if (est.tipo && clase(p) !== est.tipo) return; var c = p.colores.filter(function (c) { return c.medidas && (!est.familia || Sastre.familia(Sastre.tonoBase(c)) === est.familia); })[0]; if (c) L.push([p, c]); });
     var hayF = {}; todas.forEach(function (p) { p.colores.forEach(function (c) { if (c.medidas) hayF[Sastre.familia(Sastre.tonoBase(c))] = 1; }); });
     $('#familias').innerHTML = FAM.filter(function (f) { return hayF[f[0]]; }).map(function (f) { return '<button type="button" data-familia="' + f[0] + '" aria-pressed="' + (f[0] === est.familia) + '" aria-label="Color ' + f[0] + '" title="' + f[0] + '"><i style="background:' + f[1] + '"></i></button>'; }).join('') + (est.familia ? '<button type="button" class="quita-familia" data-familia="">Todos los colores</button>' : '');
     $('#percha').innerHTML = L.slice(0, est.tanda).map(function (x) { return miniatura(x[0], x[1]); }).join('') || '<p class="percha__vacia">No hay prendas de ese color. Pruebe con otro.</p>';
@@ -50,7 +57,7 @@ window.iniciarPagina = function () {
   }
   function miniatura(p, c) {
     var y = est.puesto[p.zona] && est.puesto[p.zona].p === p;
-    return '<button type="button" class="mini" data-poner="' + T.esc(p.id) + '" data-color="' + T.esc(c.nombre) + '" aria-pressed="' + !!y + '"><img src="' + T.esc(c.frente) + '" alt="" loading="lazy" decoding="async"><span>' + T.esc(p.nombre) + '</span><b>' + T.precio(T.precios(p).hoy) + '</b></button>';
+    return '<button type="button" class="mini" data-poner="' + T.esc(p.id) + '" data-color="' + T.esc(c.nombre) + '" aria-pressed="' + !!y + '"><img src="' + T.esc((c.vestir || c).frente) + '" alt="" loading="lazy" decoding="async"><span>' + T.esc(p.nombre) + '</span><b>' + T.precio(T.precios(p).hoy) + '</b></button>';
   }
 
   /* ---------- Para quién ---------- */
@@ -72,7 +79,7 @@ window.iniciarPagina = function () {
     var h = '<p>' + T.esc(r.texto) + '</p>';
     (r.conjuntos || []).forEach(function (x, i) {
       guardados.push(x); var L = [x.capa, x.torso, x.piernas].filter(Boolean), F = x.toque ? L.concat(x.toque) : L;
-      h += '<article class="propuesta"><div class="propuesta__fotos">' + F.map(function (y) { return '<img src="' + T.esc(y.c.frente) + '" alt="' + T.esc(y.p.nombre + ', ' + y.c.nombre) + '" loading="lazy">'; }).join('') + '</div><ul>' +
+      h += '<article class="propuesta"><div class="propuesta__fotos">' + F.map(function (y) { return '<img src="' + T.esc((y.c.vestir || y.c).frente) + '" alt="' + T.esc(y.p.nombre + ', ' + y.c.nombre) + '" loading="lazy">'; }).join('') + '</div><ul>' +
         L.map(function (y) { return '<li>' + T.esc(y.p.nombre) + ', ' + T.esc(y.c.nombre.toLowerCase()) + ' <b>' + T.precio(T.precios(y.p).hoy) + '</b></li>'; }).join('') + (x.toque ? '<li class="propuesta__toque">Para rematar: <a href="producto.html?id=' + encodeURIComponent(x.toque.p.id) + '&amp;color=' + encodeURIComponent(x.toque.c.nombre) + '">' + T.esc(x.toque.p.nombre) + ', ' + T.esc(x.toque.c.nombre.toLowerCase()) + '</a> <b>' + T.precio(T.precios(x.toque.p).hoy) + '</b></li>' : '') + '</ul><p>' + T.esc(x.razon) + '</p><button type="button" class="boton boton--tinta" data-conjunto="' + (guardados.length - 1) + '">Ponérselo al maniquí</button></article>';
     });
     if (r.prendas && r.prendas.length) h += '<div class="percha percha--hilo">' + r.prendas.map(function (p) {
@@ -133,6 +140,6 @@ window.iniciarPagina = function () {
   // Sin 3D (equipo antiguo o sin conexión a la biblioteca): se muestran las fotos una sobre otra
   function plano() {
     aviso.hidden = true; $('.vitrina__botones').hidden = true; var c = document.createElement('div'); c.className = 'vitrina__plano'; TALLER.appendChild(c);
-    maniqui = { grupo: function () {}, girar: function () {}, vestir: function (q) { c.innerHTML = ['capa', 'torso', 'entero', 'piernas'].filter(function (z) { return q[z]; }).map(function (z) { return '<img src="' + T.esc(q[z].color.frente) + '" alt="' + T.esc(q[z].p.nombre) + '">'; }).join(''); return Promise.resolve(true); } }; actualizar();
+    maniqui = { grupo: function () {}, girar: function () {}, vestir: function (q) { c.innerHTML = ['capa', 'torso', 'entero', 'piernas'].filter(function (z) { return q[z]; }).map(function (z) { return '<img src="' + T.esc((q[z].color.vestir || q[z].color).frente) + '" alt="' + T.esc(q[z].p.nombre) + '">'; }).join(''); return Promise.resolve(true); } }; actualizar();
   }
 };
