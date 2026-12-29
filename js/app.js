@@ -407,6 +407,23 @@
     document.addEventListener('visibilitychange', va);
   }
 
+  /* ---------- En la página pública: si el administrador publicó algo nuevo, se trae sin esperar a que se venza la copia del navegador ---------- */
+  function edicionNueva() {
+    if (!window.EDICION || !window.fetch) return; var ultima = 0;
+    function ver() {
+      if (document.hidden || Date.now() - ultima < 60000) return; ultima = Date.now();
+      fetch('js/edicion.json?' + ultima, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+        if (!v.edicion || v.edicion === EDICION || sessionStorage.getItem('tortuga-edicion') === v.edicion) return;
+        return fetch('js/productos.js', { cache: 'reload' }).then(function (r) { return r.text(); }).then(function (t) {
+          if (t.indexOf(v.edicion) < 0) return;      // todavía no llega completa: se verá en la siguiente visita
+          sessionStorage.setItem('tortuga-edicion', v.edicion); if (html.classList.contains('con-entrada')) sessionStorage.removeItem('tortuga-entrada');
+          sessionStorage.setItem('tortuga-vuelta', JSON.stringify([PAGINA, Math.round(scrollY)])); location.replace(PAGINA);
+        });
+      }).catch(function () { /* sin conexión: se queda lo que hay */ });
+    }
+    ver(); document.addEventListener('visibilitychange', ver);
+  }
+
   // «Atrás» desde otra página: vuelve a la misma altura en que estaba (ver limpia_js en armar_paginas.py)
   function volverAltura() {
     var v = null; try { v = JSON.parse(sessionStorage.getItem('tortuga-vuelta')); } catch (e) {}
@@ -427,6 +444,7 @@
     pintarOfertas();
     pintarMarcasInicio();
     alDia();
+    edicionNueva();
     pintarDatos();
     letreroHorario();
     menu();
