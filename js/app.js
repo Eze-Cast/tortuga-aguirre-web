@@ -31,7 +31,7 @@
     var l = function (t) { return t.replace(/^(\d+)-\d$/, '$1'); };      // "38-3" es talla 38, largo 3
     return 'Tallas ' + l(p.tallas[0]) + ' a ' + l(p.tallas[p.tallas.length - 1]);
   }
-  // Precio de hoy: toma la mejor oferta activa (la que da de alta el administrador) o la rebaja de la marca
+  // Precio de hoy: toma la mejor oferta vigente (datos/ofertas.json) o la rebaja de la marca
   function oferta(p) {
     return (window.OFERTAS || []).filter(function (o) {
       return o.porcentaje > 0 && (!o.producto || o.producto === p.id) && (!o.marca || o.marca === p.marca) && (!o.depto || o.depto === p.depto);
@@ -400,14 +400,7 @@
     }).join('');
   }
 
-  /* ---------- Si el administrador cambia algo en el panel, esta página se actualiza sola (mismo navegador) ---------- */
-  function alDia() {
-    var toca = false, va = function () { if (toca && !document.hidden) location.replace(window.PAGINA); };
-    try { new BroadcastChannel('tortuga').onmessage = function () { toca = true; clearTimeout(va.t); va.t = setTimeout(va, 400); }; } catch (e) { return; }
-    document.addEventListener('visibilitychange', va);
-  }
-
-  /* ---------- En la página pública: si el administrador publicó algo nuevo, se trae sin esperar a que se venza la copia del navegador ---------- */
+  /* ---------- Si se publicó un catálogo más nuevo, se trae sin esperar a que se venza la copia del navegador ---------- */
   function edicionNueva() {
     if (!window.EDICION || !window.fetch) return; var ultima = 0;
     function ver() {
@@ -443,7 +436,6 @@
     }
     pintarOfertas();
     pintarMarcasInicio();
-    alDia();
     edicionNueva();
     pintarDatos();
     letreroHorario();

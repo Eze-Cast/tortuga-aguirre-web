@@ -578,7 +578,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .marca-hoja h2{font-family:var(--f-titulo);font-weight:400;font-size:1.9rem;line-height:1.1;color:var(--naranja-2);margin-bottom:6px}
 .marca-hoja p+p{margin-top:8px}
 
-/* Boletos de oferta (solo salen si el administrador dio de alta alguna) */
+/* Boletos de oferta (solo salen si hay alguna en datos/ofertas.json) */
 .ofertas{padding:34px 0 40px}
 .ofertas__lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
 .boleto{display:grid;grid-template-columns:auto 1fr;color:var(--tinta);text-decoration:none;background:var(--tex-carton) center/520px;box-shadow:0 8px 16px rgba(0,0,0,.55);transition:transform .3s var(--ease);
@@ -709,10 +709,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .mini[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--naranja)}
 .percha__vacia{grid-column:1/-1;font-style:italic}
 #percha-mas{margin-top:16px}
-
-.pie__acceso{margin-top:22px;text-align:center}
-.boton-acceder{display:inline-block;padding:7px 24px 8px;border:1px solid rgba(201,154,69,.45);border-radius:3px;font-family:var(--f-versal);letter-spacing:.05em;color:#BFA672}
-.boton-acceder:hover{border-color:var(--oro-1)}
 
 @media (max-width:1000px) and (min-width:901px){.lista-marcas{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
