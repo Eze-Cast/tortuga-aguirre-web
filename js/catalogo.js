@@ -67,7 +67,7 @@ window.iniciarPagina = function () {
   }
 
   // Estado inicial desde la dirección (ej. catalogo.html?depto=caballero&marca=manchester)
-  var params = new URLSearchParams(location.search);
+  var params = new URLSearchParams(PAGINA.split('?')[1] || '');
   Array.prototype.forEach.call(form.querySelectorAll('input[name="depto"]'), function (r) { if (r.value && r.value === params.get('depto')) r.checked = true; });
   radiosMarca.forEach(function (r) { if (r.value && r.value === params.get('marca')) r.checked = true; });
   var pedido = params.get('tipo') || '';
@@ -104,7 +104,7 @@ window.iniciarPagina = function () {
     var p = new URLSearchParams();
     if (depto) p.set('depto', depto); if (marca) p.set('marca', marca); if (tipo) p.set('tipo', tipo); if (form.q.value.trim()) p.set('q', form.q.value.trim());
     if (nuevo) p.set('nuevo', '1'); if (oferta) p.set('oferta', '1'); if (entrega.length) p.set('entrega', entrega.join(','));
-    history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+    fijarPagina('catalogo.html' + (p.toString() ? '?' + p : ''));
   }
 
   var espera;

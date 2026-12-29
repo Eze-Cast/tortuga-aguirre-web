@@ -1,7 +1,7 @@
 /* Ficha de producto: producto.html?id=... */
 window.iniciarPagina = function () {
   'use strict';
-  var T = window.Tienda, params = new URLSearchParams(location.search), p = T.producto(params.get('id')), ficha = document.getElementById('ficha');
+  var T = window.Tienda, params = new URLSearchParams(PAGINA.split('?')[1] || ''), p = T.producto(params.get('id')), ficha = document.getElementById('ficha');
   if (!p) {
     ficha.style.display = 'block';
     ficha.innerHTML = '<div class="vacio"><h3>No encontramos ese producto</h3><p>Puede que ya no esté disponible.</p><p style="margin-top:16px"><a class="boton boton--tinta" href="catalogo.html">Volver al catálogo</a></p></div>';
@@ -11,6 +11,7 @@ window.iniciarPagina = function () {
   p.colores.forEach(function (c, i) { if (c.nombre === params.get('color')) color = i; });
   // Corbatas, bufandas y tirantes vienen por número de modelo: se eligen viendo la foto
   var porFoto = p.colores.length > 1 && p.colores.every(function (c) { return /^Modelo /.test(c.nombre) && c.frente; });
+  var can = document.createElement('link'); can.rel = 'canonical'; can.href = 'https://latortugaaguirre.com/producto.html?id=' + encodeURIComponent(p.id); document.head.appendChild(can);   // para los buscadores
   document.title = p.nombre + (m ? ' ' + m.nombre : '') + ' | La Tortuga Aguirre';
   var meta = document.querySelector('meta[name="description"]'); if (meta) meta.content = p.nombre + '. ' + (p.descripcion || '');
   document.getElementById('miga-producto').textContent = p.nombre;

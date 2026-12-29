@@ -402,9 +402,16 @@
 
   /* ---------- Si el administrador cambia algo en el panel, esta página se actualiza sola (mismo navegador) ---------- */
   function alDia() {
-    var toca = false, va = function () { if (toca && !document.hidden) location.replace(location.href.split('#')[0]); };
+    var toca = false, va = function () { if (toca && !document.hidden) location.replace(window.PAGINA); };
     try { new BroadcastChannel('tortuga').onmessage = function () { toca = true; clearTimeout(va.t); va.t = setTimeout(va, 400); }; } catch (e) { return; }
     document.addEventListener('visibilitychange', va);
+  }
+
+  // «Atrás» desde otra página: vuelve a la misma altura en que estaba (ver limpia_js en armar_paginas.py)
+  function volverAltura() {
+    var v = null; try { v = JSON.parse(sessionStorage.getItem('tortuga-vuelta')); } catch (e) {}
+    if (!v || v[0] !== window.PAGINA) return;
+    sessionStorage.removeItem('tortuga-vuelta'); if (v[1]) requestAnimationFrame(function () { window.scrollTo({ top: v[1], behavior: 'instant' }); });
   }
 
   /* ---------- Arranque ---------- */
@@ -429,6 +436,7 @@
     animaciones();
     detalles();
     entrada();
+    volverAltura();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();

@@ -1,7 +1,7 @@
 /* Probador: el maniquí, el clóset de prendas y la plática con El Sastre */
 window.iniciarPagina = function () {
   'use strict';
-  var T = window.Tienda, $ = function (s) { return document.querySelector(s); }, params = new URLSearchParams(location.search);
+  var T = window.Tienda, $ = function (s) { return document.querySelector(s); }, params = new URLSearchParams(PAGINA.split('?')[1] || '');
   var ZONAS = [['torso', 'Camisas y playeras'], ['capa', 'Suéteres y chamarras'], ['piernas', 'Pantalones'], ['entero', 'De una pieza']], NOM = { torso: 'Arriba', capa: 'Encima', piernas: 'Abajo', entero: 'Una pieza' };
   var est = { grupo: 'caballero', zona: 'torso', puesto: {}, fajada: null, tanda: 12, familia: '', tipo: '' }, maniqui = null, sastre = Sastre.nuevo();
   var TALLER = $('#vitrina'), aviso = $('#vitrina-aviso'), GR = DEPARTAMENTOS.filter(function (d) { return PRODUCTOS.some(function (p) { return p.depto === d.id && viste(p); }); });
