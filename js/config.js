@@ -14,14 +14,14 @@ window.TORTUGA = {
   mapa: 'https://maps.google.com/maps?q=21.1158662,-101.6807942&z=17&hl=es&output=embed',
   comoLlegar: 'https://maps.app.goo.gl/oghEYaFJLvEMbn8c8',
 
-  // Horario (tomado de Google Maps). Cada día: [nombre, [[abre, cierra], [abre, cierra]]]. [] = cerrado.
+  // Horario (cierre de lunes a sábado a las 8, a petición de la tienda). Cada día: [nombre, [[abre, cierra], [abre, cierra]]]. [] = cerrado.
   horario: [
-    ['Lunes',     [['09:00', '14:00'], ['16:00', '20:30']]],
-    ['Martes',    [['09:00', '14:00'], ['16:00', '20:30']]],
-    ['Miércoles', [['09:00', '14:00'], ['16:00', '20:30']]],
-    ['Jueves',    [['09:00', '14:00'], ['16:00', '20:30']]],
-    ['Viernes',   [['09:00', '14:00'], ['16:00', '20:30']]],
-    ['Sábado',    [['09:00', '14:00'], ['16:00', '20:30']]],
+    ['Lunes',     [['09:00', '14:00'], ['16:00', '20:00']]],
+    ['Martes',    [['09:00', '14:00'], ['16:00', '20:00']]],
+    ['Miércoles', [['09:00', '14:00'], ['16:00', '20:00']]],
+    ['Jueves',    [['09:00', '14:00'], ['16:00', '20:00']]],
+    ['Viernes',   [['09:00', '14:00'], ['16:00', '20:00']]],
+    ['Sábado',    [['09:00', '14:00'], ['16:00', '20:00']]],
     ['Domingo',   [['09:30', '15:00']]]
   ],
 
@@ -33,7 +33,7 @@ window.DEPARTAMENTOS = [
   { id: 'caballero', nombre: 'Caballero' },
   { id: 'nino', nombre: 'Niño', nota: '2 a 10 años' },
   { id: 'juvenil', nombre: 'Juvenil', nota: '8 a 16 años' },
-  { id: 'bebe', nombre: 'Bebé', nota: '0 a 36 meses' },
+  { id: 'bebe', nombre: 'Bebé', nota: '6 meses a 4 años' },
   { id: 'accesorios', nombre: 'Accesorios' },
   { id: 'calzado', nombre: 'Calzado' }
 ];

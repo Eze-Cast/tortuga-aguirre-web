@@ -681,6 +681,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .globo--cliente{align-self:flex-end;padding:8px 16px 9px;background:var(--tinta);color:var(--hueso);border-radius:3px}
 .globo p+p{margin-top:8px}
 .propuesta{margin-top:14px;padding:12px 14px 16px;background:rgba(255,251,238,.5);box-shadow:0 0 0 1px rgba(42,23,12,.28)}
+.propuesta h3{font-family:var(--f-titulo);font-weight:400;font-size:1.22rem;line-height:1.2;margin:0 0 10px;text-align:center}
+.propuesta dl{margin:0 0 14px;padding-top:8px;border-top:1px solid rgba(42,23,12,.28);font-size:1.02rem;line-height:1.35}
+.propuesta dl div{display:grid;grid-template-columns:6.6em 1fr;gap:2px 10px;padding:3px 0}
+.propuesta dt{color:var(--tinta-2);font-style:italic}
+.propuesta dd{margin:0}
 .propuesta__fotos{display:flex;justify-content:center;gap:10px;height:150px;margin-bottom:8px}
 .propuesta__fotos img{min-width:0;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(42,23,12,.3))}
 .propuesta ul{list-style:none;padding:0;font-size:1.05rem}

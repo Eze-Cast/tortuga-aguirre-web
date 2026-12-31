@@ -69,7 +69,7 @@ window.iniciarPagina = function () {
   function estrenar() {                         // el maniquí nunca recibe al cliente sin vestir
     var r = Sastre.nuevo(); r.m.depto = est.grupo; var x = (r.responder(est.grupo === 'caballero' ? 'algo formal' : 'algo casual con pantalon', null).conjuntos || [])[0]; if (x) ponerConjunto(x, true);
   }
-  function ponerConjunto(x, quieto) { est.puesto = {}; ['piernas', 'torso', 'capa'].forEach(function (z) { if (x[z]) poner(x[z].p, x[z].c, true); }); if (!quieto) actualizar(); }
+  function ponerConjunto(x, quieto) { var pan = x.mio && !x.piernas && est.puesto.piernas; est.puesto = pan ? { piernas: pan } : {}; ['piernas', 'torso', 'capa'].forEach(function (z) { if (x[z]) poner(x[z].p, x[z].c, true); }); if (!quieto) actualizar(); }
 
   /* ---------- Plática con El Sastre ---------- */
   var hilo = $('#hilo'), guardados = [];
@@ -79,8 +79,8 @@ window.iniciarPagina = function () {
     var h = '<p>' + T.esc(r.texto) + '</p>';
     (r.conjuntos || []).forEach(function (x, i) {
       guardados.push(x); var L = [x.capa, x.torso, x.piernas].filter(Boolean), F = x.toque ? L.concat(x.toque) : L;
-      h += '<article class="propuesta"><div class="propuesta__fotos">' + F.map(function (y) { return '<img src="' + T.esc((y.c.vestir || y.c).frente) + '" alt="' + T.esc(y.p.nombre + ', ' + y.c.nombre) + '" loading="lazy">'; }).join('') + '</div><ul>' +
-        L.map(function (y) { return '<li>' + T.esc(y.p.nombre) + ', ' + T.esc(y.c.nombre.toLowerCase()) + ' <b>' + T.precio(T.precios(y.p).hoy) + '</b></li>'; }).join('') + (x.toque ? '<li class="propuesta__toque">Para rematar: <a href="producto.html?id=' + encodeURIComponent(x.toque.p.id) + '&amp;color=' + encodeURIComponent(x.toque.c.nombre) + '">' + T.esc(x.toque.p.nombre) + ', ' + T.esc(x.toque.c.nombre.toLowerCase()) + '</a> <b>' + T.precio(T.precios(x.toque.p).hoy) + '</b></li>' : '') + '</ul><p>' + T.esc(x.razon) + '</p><button type="button" class="boton boton--tinta" data-conjunto="' + (guardados.length - 1) + '">Ponérselo al maniquí</button></article>';
+      h += '<article class="propuesta"><h3>' + T.esc(x.titulo) + '</h3><div class="propuesta__fotos">' + F.map(function (y) { return '<img src="' + T.esc((y.c.vestir || y.c).frente) + '" alt="' + T.esc(y.p.nombre + ', ' + y.c.nombre) + '" loading="lazy">'; }).join('') + '</div><ul>' +
+        L.map(function (y) { return '<li>' + T.esc(y.p.nombre) + ', ' + T.esc(y.c.nombre.toLowerCase()) + ' <b>' + T.precio(T.precios(y.p).hoy) + '</b></li>'; }).join('') + (x.toque ? '<li class="propuesta__toque">Para rematar: <a href="producto.html?id=' + encodeURIComponent(x.toque.p.id) + '&amp;color=' + encodeURIComponent(x.toque.c.nombre) + '">' + T.esc(x.toque.p.nombre) + ', ' + T.esc(x.toque.c.nombre.toLowerCase()) + '</a> <b>' + T.precio(T.precios(x.toque.p).hoy) + '</b></li>' : '') + '</ul><p>' + T.esc(x.razon) + '</p>' + (x.consejos && x.consejos.length ? '<dl>' + x.consejos.map(function (k) { return '<div><dt>' + T.esc(k[0]) + '</dt><dd>' + T.esc(k[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '<button type="button" class="boton boton--tinta" data-conjunto="' + (guardados.length - 1) + '">Ponérselo al maniquí</button></article>';
     });
     if (r.prendas && r.prendas.length) h += '<div class="percha percha--hilo">' + r.prendas.map(function (p) {
       var c = (r.color && r.cual && r.cual[p.id]) || p.colores[0];
@@ -105,7 +105,7 @@ window.iniciarPagina = function () {
     else if (a('data-quitar')) { delete est.puesto[a('data-quitar')]; actualizar(); $('#puesto').focus(); }
     else if (a('data-tinte')) { var z = a('data-tinte'), n = a('data-nombre'); est.puesto[z].color = color(est.puesto[z].p, n); actualizar(); enfocar('[data-tinte="' + z + '"][data-nombre="' + CSS.escape(n) + '"]', b); }
     else if (a('data-familia') !== null) { est.familia = est.familia === a('data-familia') ? '' : a('data-familia'); est.tanda = 12; pintarCloset(); }
-    else if (a('data-conjunto')) { var x = guardados[+a('data-conjunto')]; if (x.torso.p.depto !== est.grupo) cambiarGrupo(x.torso.p.depto, true); ponerConjunto(x); verManiqui(); }
+    else if (a('data-conjunto')) { var x = guardados[+a('data-conjunto')]; var de = (x.torso || x.capa || x.piernas).p.depto; if (de !== est.grupo) cambiarGrupo(de, true); ponerConjunto(x); verManiqui(); }
     else if (a('data-giro') && maniqui) maniqui.girar(+a('data-giro'));
     else if (b.id === 'acercar' && maniqui) { var c = maniqui.acercar(); b.setAttribute('aria-pressed', c); b.textContent = c ? 'Alejar' : 'Acercar'; }
     else if (b.id === 'percha-mas') { est.tanda += 12; pintarCloset(); }
@@ -131,7 +131,7 @@ window.iniciarPagina = function () {
     if (!Object.keys(est.puesto).length) estrenar(); else est.fajada = g.f;
   }
   pestana(params.get('p') ? 'closet' : 'sastre'); pintarPuesto(); pintarCloset();
-  respuesta({ texto: 'Buen día. Dígame para quién es y a dónde va, y le armo un conjunto con lo que hay en la tienda. También puede preguntarme qué colores combinan.', chips: Sastre.CHIPS });
+  respuesta({ texto: 'Buen día. Dígame para quién es y a dónde va, y le armo un conjunto con lo que hay en la tienda. Si ya tiene un traje o un pantalón, dígame de qué color es y le busco con qué llevarlo.', chips: Sastre.CHIPS });
   if (window.Maniqui && Maniqui.puede()) {
     aviso.textContent = 'Sacando el maniquí…'; aviso.hidden = false;
     Maniqui.crear(TALLER, { grupo: est.grupo }).then(function (m) { maniqui = m; m.grupo(est.grupo); actualizar(); if (!T.reducido) { m.poner(-.55); m.girar(.55); } })
