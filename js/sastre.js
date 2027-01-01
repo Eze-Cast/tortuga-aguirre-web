@@ -473,7 +473,7 @@
       var ks = Object.keys(T.ENTREGAS).filter(function (k) { return P.some(function (p) { return p.entrega === k; }); });
       return { texto: ks.length ? ks.map(function (k) { return T.ENTREGAS[k].corto + ': ' + T.ENTREGAS[k].texto; }).join(' ') + ' En cada prenda viene cuál le toca.' + (/envi/.test(t) ? ' Si necesita envío, pregunte por WhatsApp si llega a su ciudad y cuánto cuesta.' : '') : 'La disponibilidad y la entrega se confirman por WhatsApp: mándenos la prenda y le decimos si está en tienda o se pide.', enlace: [wa('Hola, quiero preguntar por la entrega de una prenda.'), 'Preguntar por WhatsApp'] };
     }
-    var ya = /flamingo|original penguin|perry ellis|monono|\bjacks?\b|ansilu|mm?ontparnasse/.exec(normal(txt).replace(/['’´]/g, ''));
+    var ya = /flamingo|original penguin|perry ellis|monono|\bjacks?\b|ansilu|mm?ontparnasse|\bexcell?ence\b|\boggi\b/.exec(normal(txt).replace(/['’´]/g, ''));
     if (ya && !q.marca) return { texto: 'Esa marca ya no la manejamos. Las que hay son ' + lista((window.MARCAS || []).map(function (b) { return b.nombre; })) + '. Dígame qué prenda busca y le enseño lo más parecido.', chips: ['Camisas de vestir', 'Guayaberas', 'Suéteres'] };
     if (E(/(que|cuales) marcas|marcas (tienen|manejan|hay)/)) return { texto: 'Manejamos ' + lista((window.MARCAS || []).map(function (b) { return b.nombre; })) + '.', enlace: ['catalogo.html', 'Ver el catálogo por marca'] };
     if (q.marca && !P.some(function (p) { return p.marca === q.marca; })) { var b = T.marca(q.marca); return { texto: 'Sí manejamos ' + b.nombre + ', pero sus prendas todavía no están en la página. Pregunte por modelos y precios.', enlace: [wa('Hola, quiero ver lo que tienen de ' + b.nombre + '.'), 'Preguntar por ' + b.nombre] }; }
